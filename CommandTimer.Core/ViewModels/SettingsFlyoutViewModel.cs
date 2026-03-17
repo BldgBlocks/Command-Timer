@@ -14,6 +14,17 @@ public class SettingsFlyoutViewModel : ViewModelBase {
     public static void Initialize(ISerializer serializer, bool persistDefaults = false) {
         var data = LoadData(serializer, persistDefaults);
         ApplyRuntimeState(data);
+
+        /// Always persist so the settings key survives cache purges (e.g. BackupLibraries).
+        serializer.Serialize(Settings.Keys.GlobalSettings, data, Settings.DEFAULT_DATA_FILE);
+
+        /// Subscribe statically so settings are re-written when CleanLibraries rebuilds
+        /// global_data via ActionRelay, even before any SettingsFlyoutViewModel instance exists.
+        ActionRelay.ActionPosted += static (_, a) => {
+            if (a.ActionKey == Settings.Keys.ActionRelay_Serialization && _loadedData is not null) {
+                ServiceProvider.Get<ISerializer>().Serialize(Settings.Keys.GlobalSettings, _loadedData, Settings.DEFAULT_DATA_FILE);
+            }
+        };
     }
 
     public static SettingsFlyoutData LoadData(ISerializer serializer, bool persistDefaults = false) {

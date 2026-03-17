@@ -74,6 +74,11 @@ public partial class App : Application {
         ServiceProvider.Set<IColorProvider>(new AvaloniaColorProvider());
         SetupSerialization();
         SettingsFlyoutViewModel.Initialize(ServiceProvider.Get<ISerializer>(), true);
+
+        /// Latch the disclaimer state into memory before LibraryManager can purge the
+        /// serializer cache (BackupLibraries moves the file and clears in-memory data).
+        StartupDisclaimer.HaveShownTerms();
+
         ServiceProvider.Set<ILibraryManager>(new LibraryManager());
 
         MessageLogger.Create(SystemInteraction.Files.GetPlatformLogFile()).StartLogging();

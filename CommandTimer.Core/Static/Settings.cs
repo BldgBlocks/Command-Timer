@@ -87,7 +87,7 @@ public static class Settings {
     /// Global Setting
     /// </summary>
     /// <remarks>Choose if color should expand to timer item accents.</remarks>
-    public static readonly ObservableProperty<bool> ShouldExpandColorBar = new(true);
+    public static readonly ObservableProperty<bool> ShouldExpandColorBar = new(false);
     /// <summary>
     /// Global Setting
     /// </summary>

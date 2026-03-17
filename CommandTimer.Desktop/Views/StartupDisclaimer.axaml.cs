@@ -9,7 +9,7 @@ public partial class StartupDisclaimer : UserControl {
     /// This class ideally is only shown the first time the application starts,
     /// leading to no access to this class to trigger a static constructor on subsequent launches.
     /// However, its serialized value (HaveShownDisclaimer) lives in global_data alongside everything else.
-    /// When serialization is triggered, every serializable thing must write its current state — 
+    /// When serialization is triggered, every serializable thing must write its current state â€” 
     /// if this class was never accessed this session, no static constructor fires, no subscription exists,
     /// and the value gets silently dropped from the next write.
     /// 
@@ -35,11 +35,14 @@ public partial class StartupDisclaimer : UserControl {
     }
 
     private static void Serialize() {
-        ServiceProvider.Get<ISerializer>().Serialize<bool>("Application:HaveShownDisclaimer", _instance == null || _termsAccepted, Settings.DEFAULT_DATA_FILE);
+        ServiceProvider.Get<ISerializer>().Serialize<bool>("Application:HaveShownDisclaimer", _termsAccepted, Settings.DEFAULT_DATA_FILE);
     }
 
     public static bool HaveShownTerms() {
-        return ServiceProvider.Get<ISerializer>().Deserialize<bool>("Application:HaveShownDisclaimer", Settings.DEFAULT_DATA_FILE);
+        if (_termsAccepted) return true;
+
+        _termsAccepted = ServiceProvider.Get<ISerializer>().Deserialize<bool>("Application:HaveShownDisclaimer", Settings.DEFAULT_DATA_FILE);
+        return _termsAccepted;
     }
 
     //... Public Methods

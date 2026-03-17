@@ -159,7 +159,7 @@
                            Margin="20,0,20,0"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
-                           Background="{Binding Accent}"
+                           Background="{Binding Accent, Converter={StaticResource AppColorToBrushConverter}}"
                            DockPanel.Dock="Left" />
 
                 <!--  Copy/Move Library Button  -->
@@ -329,7 +329,7 @@
                             Margin="10,0,0,0"
                             Padding="0,0,0,0"
                             HorizontalAlignment="Stretch"
-                            BorderBrush="{Binding Accent}"
+                            BorderBrush="{Binding Accent, Converter={StaticResource AppColorToBrushConverter}}"
                             BorderThickness="0,0,0,1" />
 
                 </Panel>

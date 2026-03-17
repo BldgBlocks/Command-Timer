@@ -31,6 +31,7 @@ From within Visual Studio
 	- This uses the presinstalled required software 'InnoSetup' (no config required)
 
 pupnet --kind setup
+pupnet --kind zip -p PublishSingleFile=true   // No install, Ready to run, no dependencies, but larger file size.
 
 Linux:
 PupNet AppImage is renamed 'pupnet' and added the the PATH. Paste to /usr/local/bin or similar.
@@ -40,5 +41,5 @@ PupNet AppImage is renamed 'pupnet' and added the the PATH. Paste to /usr/local/
 pupnet --kind appimage -c Release
 pupnet --kind flatpak
 pupnet --kind deb --arch x86_64
-pupnet --kind zip
+pupnet --kind zip -p PublishSingleFile=true   // No install, Ready to run, no dependencies, but larger file size.
 

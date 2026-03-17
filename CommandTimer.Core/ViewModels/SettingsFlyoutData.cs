@@ -30,7 +30,7 @@ public class SettingsFlyoutData {
     public bool ShouldAutoStart { get; set; } = true;
 
     [JsonPropertyName("ShouldExpandColorBar")]
-    public bool ShouldExpandColorBar { get; set; } = true;
+    public bool ShouldExpandColorBar { get; set; } = false;
 
     [JsonPropertyName("ShouldStripeList")]
     public bool ShouldStripeList { get; set; } = true;
